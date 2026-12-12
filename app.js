@@ -1,5 +1,6 @@
+import { mountUniGun } from "./unigun.js";
 import { t, guides, topics } from "./language.js";
-import { stages, validate } from "./shared.js";
+import { stages, validate, editorialIds, uuidPattern } from "./shared.js";
 import { publicPosts, ownPosts, submit, withdraw, read, store } from "./posts.js";
 
 const $ = selector => document.querySelector(selector);
@@ -11,7 +12,7 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, c => htmlChars[c]);
 const icon = name => `<svg aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
 const fold = text => (text || "").toLowerCase().replace(/\s/g, "");
 let page = "explore", topic = "", criteria = {}, posts = [], mine = [];
-let saved = new Set(read("saved", []));
+let saved = new Set(), synced = false;
 let loading = true, mineLoading = false, offline = false, mineError = false;
 let timer;
 const allPosts = () => [...posts, ...guides];
@@ -45,18 +46,15 @@ function mark(id) {
   return `<button class="bookmark" data-save="${id}" title="${title}" aria-label="${title}" aria-pressed="${selected}">${icon("bookmark")}</button>`;
 }
 
-function toggleSaved(id) {
-  const next = new Set(read("saved", []));
-  if (next.has(id)) next.delete(id);
-  else next.add(id);
-  if (!store("saved", [...next])) return notify(t("请允许浏览器存储后再收藏。"));
-  saved = next;
+async function toggleSaved(id) {
   const active = document.activeElement;
-  for (const button of document.querySelectorAll(`[data-save="${id}"]`)) {
-    button.outerHTML = mark(id);
+  if (!await account.toggle(id)) {
+    if (!account.user) notify(t("请允许浏览器存储后再收藏。"));
+    return;
   }
-  if (page === "saved") render();
-  if (active?.dataset.save) (reader.open ? reader : stories).querySelector(`[data-save="${id}"]`)?.focus({ preventScroll: true });
+  if (active?.dataset.save && document.activeElement === document.body) {
+    (reader.open ? reader : stories).querySelector(`[data-save="${id}"]`)?.focus({ preventScroll: true });
+  }
   notify(saved.has(id) ? t("已加入我的收藏") : t("已取消收藏"));
 }
 
@@ -114,7 +112,8 @@ function render() {
   $("#hero").hidden = !explore;
   $(".inner-title").hidden = explore;
   $("#page-heading").textContent = personal ? t("我的投稿") : t("我的收藏");
-  $("#page-note").textContent = personal ? t("在本浏览器查看稿件进度或撤回投稿。清除浏览数据会丢失撤回凭据。") : t("你在这个浏览器里收藏的经验。");
+  $("#page-note").textContent = personal ? t("在本浏览器查看稿件进度或撤回投稿。清除浏览数据会丢失撤回凭据。")
+    : synced ? t("收藏已同步至 UniGun。") : t("你在这个浏览器里收藏的经验。");
   $("#tools").hidden = personal;
   for (const a of document.querySelectorAll("nav a")) {
     if (a.hash === "#" + page) a.setAttribute("aria-current", "page");
@@ -354,8 +353,8 @@ async function remove(id) {
   try {
     await withdraw(id);
     posts = posts.filter(p => p.id !== id);
-    saved.delete(id);
-    store("saved", [...saved]);
+    await account.ready;
+    if (saved.has(id)) await account.toggle(id);
     closeReader();
     refreshMine();
     notify(t("已撤回投稿。"));
@@ -390,10 +389,22 @@ document.addEventListener("click", async e => {
 
 $("#about").onclick = () => $("#info").showModal();
 window.addEventListener("hashchange", route);
-window.addEventListener("storage", e => {
-  if (e.key === "relay:saved") { saved = new Set(read("saved", [])); render(); }
-});
 initFilters();
 suggestions();
+const account = mountUniGun({
+  site: "relay", root: $("#unigun"), lang: document.documentElement.dataset.locale,
+  valid: id => editorialIds.includes(id) || uuidPattern.test(id),
+  read: () => read("saved", []),
+  write: ids => store("saved", ids),
+  onChange(ids, user) {
+    saved = ids;
+    synced = Boolean(user);
+    if (page === "saved") render();
+    for (const button of document.querySelectorAll("[data-save]")) {
+      const selected = saved.has(button.dataset.save);
+      if (button.getAttribute("aria-pressed") !== String(selected)) button.outerHTML = mark(button.dataset.save);
+    }
+  }
+});
 route();
 refresh();

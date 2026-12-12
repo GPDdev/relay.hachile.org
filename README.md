@@ -12,7 +12,9 @@
 
 ## 语言版本
 
-右上角的语言菜单可以切换[简体中文](https://relay.hachile.org/)、[繁體中文](https://relay.hachile.org/fz/)、[English](https://relay.hachile.org/en/)、[日本語](https://relay.hachile.org/ja/)、[한국어](https://relay.hachile.org/ko/)、[Deutsch](https://relay.hachile.org/de/)、[Français](https://relay.hachile.org/fr/) 和 [Italiano](https://relay.hachile.org/it/)。每种语言都提供独立的静态入口和九篇本地化文章。读者投稿保留原文，各语言共享收藏、草稿和本机撤回凭据。
+右上角的语言菜单可以切换[简体中文](https://relay.hachile.org/)、[繁體中文](https://relay.hachile.org/fz/)、[English](https://relay.hachile.org/en/)、[日本語](https://relay.hachile.org/ja/)、[한국어](https://relay.hachile.org/ko/)、[Deutsch](https://relay.hachile.org/de/)、[Français](https://relay.hachile.org/fr/) 和 [Italiano](https://relay.hachile.org/it/)。每种语言都提供独立的静态入口和九篇本地化文章。读者投稿保留原文，切换语言会保留收藏、草稿和本机撤回凭据。
+
+访客的[我的收藏](https://relay.hachile.org/#saved)保存在当前浏览器。登录 [UniGun](https://unigun.hachile.org/) 后只同步收藏的公开文章编号。点击「导入本机收藏」可把原有收藏加入账号，退出本站后仍可查看本机收藏。草稿、投稿内容、署名和撤回凭据都不会发送给 UniGun。
 
 根目录的 `index.html` 是简体中文入口和页面模板，`locales/` 保存其他语言的文案与文章。修改模板或译文后，在根目录运行 `node build.mjs` 生成七个入口并提交。使用 `node build.mjs --check` 验证生成结果、译文键名与文章结构。
 
@@ -38,6 +40,8 @@
 ```sh
 python -m http.server 8026 --bind 127.0.0.1
 ```
+
+单独联调收藏时可改用 `python -m http.server 18798 --bind 127.0.0.1`，启动 [UniGun 本地服务](https://github.com/GPDdev/unigun.hachile.org) 后访问 [localhost:18798](http://localhost:18798/)。其余预览端口仅支持访客收藏。测试投稿请使用上面的 8026 端口。
 
 另开终端，从项目根目录启动本地 Worker 和 D1。
 

@@ -40,6 +40,10 @@ svg { width: 20px; height: 20px; flex-shrink: 0; stroke: currentColor; stroke-wi
 .plain, .text-link { color: var(--green); font-weight: 600 }
 .plain:hover, .text-link:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px }
 .mast { background: #fff; border-bottom: 1px solid #dbeae144 }
+.ug-account:not(:empty) { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 12px; min-height: 44px; padding-bottom: 10px; color: var(--muted); font-size: 14px }
+.ug-account button { padding: 6px 12px; border-radius: 9px; background: var(--soft); color: var(--green); font-weight: 600; white-space: normal }
+.ug-account button:hover { color: white; background: var(--green) }
+.ug-user { max-width: min(100%,18em); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--green); font-weight: 600 }
 .mast-row { height: 77px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
 .brand { justify-self: start; display: flex; align-items: center; gap: 10px; color: var(--pine) }
 .brand span { font: 800 23px/1.2 Relay,serif; letter-spacing: .06em }
