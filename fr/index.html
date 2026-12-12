@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr" data-locale="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf7">
+  <title>Tongji Relay | Passe le relais à la promo suivante</title>
+  <meta name="description" content="Cours, recherche, concours et vie sur le campus racontés par les étudiants de Tongji.">
+  <link rel="canonical" href="https://relay.hachile.org/fr/">
+  <meta property="og:title" content="Tongji Relay | Passe le relais à la promo suivante">
+  <meta property="og:description" content="Cours, recherche, concours et vie sur le campus racontés par les étudiants de Tongji.">
+  <meta property="og:image" content="https://relay.hachile.org/assets/campus.webp">
+  <link rel="alternate" hreflang="zh-Hans" href="https://relay.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://relay.hachile.org/fz/">
+  <link rel="alternate" hreflang="en" href="https://relay.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://relay.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://relay.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://relay.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://relay.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://relay.hachile.org/it/">
+  <link rel="icon" href="/assets/relay.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/relay-title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#stories">Aller aux récits</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="brand" href="#explore" aria-label="Accueil de Tongji Relay"><img src="/assets/relay.svg" alt="" width="45" height="42"><span>Tongji Relay<small lang="en">Tongji Relay</small></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#explore" aria-current="page">Explorer</a>
+        <a href="#saved">Favoris</a>
+        <a href="#mine">Mes récits</a>
+      </nav>
+      <div class="mast-actions">
+        <label class="languages">
+          <svg aria-hidden="true"><use href="/assets/icons.svg#exchange"/></svg>
+          <select id="language" aria-label="Changer de langue">
+            <option lang="zh-Hans" value="/">简体中文</option>
+            <option lang="zh-Hant" value="/fz/">繁體中文</option>
+            <option lang="en" value="/en/">English</option>
+            <option lang="ja" value="/ja/">日本語</option>
+            <option lang="ko" value="/ko/">한국어</option>
+            <option lang="de" value="/de/">Deutsch</option>
+            <option lang="fr" value="/fr/" selected>Français</option>
+            <option lang="it" value="/it/">Italiano</option>
+          </select>
+        </label>
+        <button class="primary write" data-write><svg aria-hidden="true"><use href="/assets/icons.svg#pen"/></svg>Écrire</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <img class="campus" src="/assets/campus.webp" width="2042" height="770" alt="" fetchpriority="high">
+      <div class="wrap hero-copy">
+        <h1>Passe le relais <span>à la promo suivante<svg viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11Q68 -5 177 7C181 9 178 12 175 12Q88 5 4 14Z"/></svg></span></h1>
+        <p>Cours, recherche, concours et vie sur le campus racontés par les étudiants de Tongji.</p>
+        <form class="search" role="search">
+          <svg aria-hidden="true"><use href="/assets/icons.svg#search"/></svg>
+          <input type="search" id="query" aria-label="Rechercher un récit" placeholder="Récit, filière ou cours" maxlength="120" autocomplete="off">
+          <button type="submit" class="primary">Chercher</button>
+        </form>
+      </div>
+    </section>
+    <div class="wrap content">
+      <div class="inner-title" hidden>
+        <h1 id="page-heading"></h1>
+        <p id="page-note"></p>
+      </div>
+      <div id="tools">
+        <div class="toolbar">
+          <div id="topics" aria-label="Filtrer par thème" role="group"></div>
+          <button class="filter-toggle" aria-expanded="false" aria-controls="filters">
+            <svg aria-hidden="true"><use href="/assets/icons.svg#filter"/></svg><span>Filtres</span>
+          </button>
+        </div>
+        <form id="filters" hidden>
+          <label>Niveau conseillé<select name="stage"><option value="">Tous niveaux</option></select></label>
+          <label>Filière<input list="major-list" name="major" maxlength="32" placeholder="Toutes filières"></label>
+          <datalist id="major-list"></datalist>
+          <label>Cours<input list="course-list" name="course" maxlength="40" placeholder="Tous les cours"></label>
+          <datalist id="course-list"></datalist>
+          <label>Année d’entrée de l’auteur<input type="number" name="year" min="1907" max="2100" placeholder="Ex. 2025"></label>
+          <div class="filter-actions"><button type="reset" class="plain">Réinitialiser</button><button type="submit" class="primary">Appliquer</button></div>
+        </form>
+        <div id="applied" hidden><span></span><button class="plain" id="clear">Effacer les filtres</button></div>
+      </div>
+      <p id="results" class="sr-only" aria-live="polite"></p>
+      <div id="draft" hidden></div>
+      <section id="stories" aria-label="Récits" tabindex="-1"></section>
+      <noscript>Activez JavaScript pour lire et écrire.</noscript>
+      <p id="notice" role="status" hidden></p>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>Tongji Relay <span class="muted">Un projet étudiant de Tongji</span></span>
+      <button class="plain" id="about">À propos</button>
+    </div>
+  </footer>
+
+  <dialog id="reader" aria-labelledby="story-title">
+    <button class="close" aria-label="Fermer le récit" data-close><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    <article></article>
+  </dialog>
+  <dialog id="composer" aria-labelledby="write-title">
+    <header class="dialog-top">
+      <div><h2 id="write-title">Partage ton expérience</h2><p>Quels choix as-tu faits ? Qu’aurais-tu aimé savoir plus tôt ?</p></div>
+      <button type="button" class="close" aria-label="Enregistrer et fermer" data-close><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    </header>
+    <form id="writing">
+      <div class="parent-note" hidden><span></span><button type="button" class="plain">Dissocier</button></div>
+      <input type="hidden" name="parent">
+      <label class="wide">Titre<input name="title" required minlength="4" maxlength="52" placeholder="Ton expérience en une phrase"></label>
+      <label>Thème<select name="topic" required><option value="">Choisir un thème</option></select></label>
+      <label>Niveau conseillé<select name="stage"><option value="">Tous niveaux</option></select></label>
+      <label>Filière <small>Facultatif</small><input name="major" maxlength="32" placeholder="Ex. architecture"></label>
+      <label>Cours <small>Facultatif</small><input name="course" maxlength="40" placeholder="Ex. analyse"></label>
+      <label class="wide body-label">Récit <output id="word-count">0 / 5000</output><textarea name="body" required rows="7" minlength="40" maxlength="5000" placeholder="Quel était le problème ? Qu’as-tu essayé ? Que changerais-tu ? Au moins 40 caractères."></textarea></label>
+      <label>Nom public <small>Facultatif</small><input name="author" maxlength="20" autocomplete="off" placeholder="Anonyme par défaut"></label>
+      <label>Ton année d’entrée <small>Facultatif</small><input type="number" name="year" min="1907" placeholder="Ex. 2025"></label>
+      <label class="consent wide"><input type="checkbox" name="consent" required><span>J’accepte la publication après relecture. J’ai retiré les numéros étudiants, les téléphones et les données privées d’autrui.</span></label>
+      <p role="alert" class="wide error" id="form-error" hidden></p>
+      <div class="dialog-actions wide">
+        <span id="draft-status" role="status"></span>
+        <button class="plain" type="button" id="discard">Effacer</button>
+        <button class="primary" type="submit">Envoyer</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title" class="compact">
+    <button class="close" data-close aria-label="Fermer"><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    <h2 id="info-title">À propos de Tongji Relay</h2>
+    <p>Les étudiants de Tongji gèrent ce site indépendant. Nous rédigeons nos guides et citons les sources des adaptations. Vérifie les avis récents de l’université et des facultés pour les cours, admissions et programmes.</p>
+    <h3>Comment participer</h3>
+    <p>Choisis « Écrire » ou « Compléter » pour ajouter les nouveautés de ta promotion à un récit. Les textes sont relus avant publication. Pour corriger un récit, retire-le depuis le navigateur d’origine et renvoie-le.</p>
+    <h3>Favoris et confidentialité</h3>
+    <p>Ce navigateur conserve favoris, brouillons et clés de retrait. Cloudflare D1 conserve les textes et les empreintes des clés. Après effacement des données ou changement d’appareil, ces clés ne sont plus accessibles.</p>
+  </dialog>
+  <dialog id="confirm" class="compact" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2><p></p>
+    <form method="dialog" class="dialog-actions"><button value="cancel" class="plain" autofocus>Annuler</button><button value="ok" class="primary">Confirmer</button></form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf7">
+  <title>同済リレー | 経験をつなぐ、次の世代へ</title>
+  <meta name="description" content="履修登録から研究、コンテスト、学生生活まで、同済の仲間に聞いてみよう。">
+  <link rel="canonical" href="https://relay.hachile.org/ja/">
+  <meta property="og:title" content="同済リレー | 経験をつなぐ、次の世代へ">
+  <meta property="og:description" content="履修登録から研究、コンテスト、学生生活まで、同済の仲間に聞いてみよう。">
+  <meta property="og:image" content="https://relay.hachile.org/assets/campus.webp">
+  <link rel="alternate" hreflang="zh-Hans" href="https://relay.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://relay.hachile.org/fz/">
+  <link rel="alternate" hreflang="en" href="https://relay.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://relay.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://relay.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://relay.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://relay.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://relay.hachile.org/it/">
+  <link rel="icon" href="/assets/relay.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/relay-title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#stories">記事一覧へ</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="brand" href="#explore" aria-label="同済リレー トップ"><img src="/assets/relay.svg" alt="" width="45" height="42"><span>同済リレー<small lang="en">Tongji Relay</small></span></a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#explore" aria-current="page">記事を探す</a>
+        <a href="#saved">お気に入り</a>
+        <a href="#mine">自分の投稿</a>
+      </nav>
+      <div class="mast-actions">
+        <label class="languages">
+          <svg aria-hidden="true"><use href="/assets/icons.svg#exchange"/></svg>
+          <select id="language" aria-label="言語を切り替える">
+            <option lang="zh-Hans" value="/">简体中文</option>
+            <option lang="zh-Hant" value="/fz/">繁體中文</option>
+            <option lang="en" value="/en/">English</option>
+            <option lang="ja" value="/ja/" selected>日本語</option>
+            <option lang="ko" value="/ko/">한국어</option>
+            <option lang="de" value="/de/">Deutsch</option>
+            <option lang="fr" value="/fr/">Français</option>
+            <option lang="it" value="/it/">Italiano</option>
+          </select>
+        </label>
+        <button class="primary write" data-write><svg aria-hidden="true"><use href="/assets/icons.svg#pen"/></svg>投稿する</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <img class="campus" src="/assets/campus.webp" width="2042" height="770" alt="" fetchpriority="high">
+      <div class="wrap hero-copy">
+        <h1>経験をつなぐ、<span>次の世代へ<svg viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11Q68 -5 177 7C181 9 178 12 175 12Q88 5 4 14Z"/></svg></span></h1>
+        <p>履修登録から研究、コンテスト、学生生活まで、同済の仲間に聞いてみよう。</p>
+        <form class="search" role="search">
+          <svg aria-hidden="true"><use href="/assets/icons.svg#search"/></svg>
+          <input type="search" id="query" aria-label="記事を検索" placeholder="記事、専攻、授業を検索" maxlength="120" autocomplete="off">
+          <button type="submit" class="primary">検索</button>
+        </form>
+      </div>
+    </section>
+    <div class="wrap content">
+      <div class="inner-title" hidden>
+        <h1 id="page-heading"></h1>
+        <p id="page-note"></p>
+      </div>
+      <div id="tools">
+        <div class="toolbar">
+          <div id="topics" aria-label="テーマで絞り込む" role="group"></div>
+          <button class="filter-toggle" aria-expanded="false" aria-controls="filters">
+            <svg aria-hidden="true"><use href="/assets/icons.svg#filter"/></svg><span>絞り込み</span>
+          </button>
+        </div>
+        <form id="filters" hidden>
+          <label>対象学年<select name="stage"><option value="">全学年</option></select></label>
+          <label>専攻分野<input list="major-list" name="major" maxlength="32" placeholder="全専攻"></label>
+          <datalist id="major-list"></datalist>
+          <label>科目名<input list="course-list" name="course" maxlength="40" placeholder="全科目"></label>
+          <datalist id="course-list"></datalist>
+          <label>投稿者の入学年<input type="number" name="year" min="1907" max="2100" placeholder="例 2025"></label>
+          <div class="filter-actions"><button type="reset" class="plain">リセット</button><button type="submit" class="primary">適用</button></div>
+        </form>
+        <div id="applied" hidden><span></span><button class="plain" id="clear">条件をクリア</button></div>
+      </div>
+      <p id="results" class="sr-only" aria-live="polite"></p>
+      <div id="draft" hidden></div>
+      <section id="stories" aria-label="記事一覧" tabindex="-1"></section>
+      <noscript>閲覧と投稿には JavaScript を有効にしてください。</noscript>
+      <p id="notice" role="status" hidden></p>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>同済リレー <span class="muted">同済大学の学生が自主運営</span></span>
+      <button class="plain" id="about">リレーについて</button>
+    </div>
+  </footer>
+
+  <dialog id="reader" aria-labelledby="story-title">
+    <button class="close" aria-label="記事を閉じる" data-close><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    <article></article>
+  </dialog>
+  <dialog id="composer" aria-labelledby="write-title">
+    <header class="dialog-top">
+      <div><h2 id="write-title">体験を書く</h2><p>当時の選択や失敗、もっと早く知っておきたかったことを教えてください。</p></div>
+      <button type="button" class="close" aria-label="下書きを保存して閉じる" data-close><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    </header>
+    <form id="writing">
+      <div class="parent-note" hidden><span></span><button type="button" class="plain">関連付けを解除</button></div>
+      <input type="hidden" name="parent">
+      <label class="wide">タイトル<input name="title" required minlength="4" maxlength="52" placeholder="伝えたいことを一文で"></label>
+      <label>テーマ<select name="topic" required><option value="">テーマを選択</option></select></label>
+      <label>対象学年<select name="stage"><option value="">指定なし</option></select></label>
+      <label>専攻分野 <small>任意</small><input name="major" maxlength="32" placeholder="例 建築学"></label>
+      <label>科目名 <small>任意</small><input name="course" maxlength="40" placeholder="例 微積分学"></label>
+      <label class="wide body-label">本文 <output id="word-count">0 / 5000</output><textarea name="body" required rows="7" minlength="40" maxlength="5000" placeholder="何に困り、何を試しましたか？次はどうしますか？40 文字以上で書いてください。"></textarea></label>
+      <label>公開名 <small>任意</small><input name="author" maxlength="20" autocomplete="off" placeholder="未記入なら匿名"></label>
+      <label>あなたの入学年 <small>任意</small><input type="number" name="year" min="1907" placeholder="例 2025"></label>
+      <label class="consent wide"><input type="checkbox" name="consent" required><span>審査後の公開に同意します。学籍番号、電話番号や他人の個人情報は削除しました。</span></label>
+      <p role="alert" class="wide error" id="form-error" hidden></p>
+      <div class="dialog-actions wide">
+        <span id="draft-status" role="status"></span>
+        <button class="plain" type="button" id="discard">消去</button>
+        <button class="primary" type="submit">審査に出す</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title" class="compact">
+    <button class="close" data-close aria-label="閉じる"><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    <h2 id="info-title">同済リレーについて</h2>
+    <p>同済の学生が自主運営しています。独自のガイドと、出典を示した記事の要約を掲載しています。履修、入試、プログラムの詳細は最新の学内通知で確認してください。</p>
+    <h3>参加方法</h3>
+    <p>「投稿する」から体験談を送るか、記事の末尾の「続きを書く」で今年の変更点を加えられます。審査後に公開します。訂正は元のブラウザで取り下げて再投稿してください。</p>
+    <h3>お気に入りとプライバシー</h3>
+    <p>お気に入り、下書き、取り下げ用の鍵はこのブラウザに保存されます。Cloudflare D1 は投稿と鍵のハッシュを保持します。データを消去したり端末を替えたりすると鍵を使えません。</p>
+  </dialog>
+  <dialog id="confirm" class="compact" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2><p></p>
+    <form method="dialog" class="dialog-actions"><button value="cancel" class="plain" autofocus>キャンセル</button><button value="ok" class="primary">確認</button></form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

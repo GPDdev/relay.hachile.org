@@ -1,6 +1,6 @@
 # 同济经验接力
 
-<div align="center"><img alt="Tests: Node" src="https://img.shields.io/badge/tests-node%20test-blue"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"> <img alt="Version: 1.21" src="https://img.shields.io/badge/version-1.21-lightgrey"> <img alt="Language: JavaScript" src="https://img.shields.io/badge/language-JavaScript-orange"></div>
+<div align="center"><img alt="Tests: Node" src="https://img.shields.io/badge/tests-node%20test-blue"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"> <img alt="Version: 1.25" src="https://img.shields.io/badge/version-1.25-lightgrey"> <img alt="Language: JavaScript" src="https://img.shields.io/badge/language-JavaScript-orange"></div>
 
 `relay.hachile.org` 面向想把亲身经历留给下一届同学的同济学生。文章按主题和适合阅读的阶段整理，涵盖选课、科研入门、竞赛、转专业、交流交换、校园生活和毕业去向。
 
@@ -9,6 +9,12 @@
 在广场搜索关键词，或按适合年级、专业、课程和投稿人的入学年份筛选。点书签可以稍后再读。看到前一届的经历时，选「接着写」，补上今年的变化。审核通过后，原文下方会列出后续文章，后续文章也会指回原文。
 
 ![同济接力的校园插画](./assets/campus.webp)
+
+## 语言版本
+
+右上角的语言菜单可以切换[简体中文](https://relay.hachile.org/)、[繁體中文](https://relay.hachile.org/fz/)、[English](https://relay.hachile.org/en/)、[日本語](https://relay.hachile.org/ja/)、[한국어](https://relay.hachile.org/ko/)、[Deutsch](https://relay.hachile.org/de/)、[Français](https://relay.hachile.org/fr/) 和 [Italiano](https://relay.hachile.org/it/)。每种语言都提供独立的静态入口和九篇本地化文章。读者投稿保留原文，各语言共享收藏、草稿和本机撤回凭据。
+
+根目录的 `index.html` 是简体中文入口和页面模板，`locales/` 保存其他语言的文案与文章。修改模板或译文后，在根目录运行 `node build.mjs` 生成七个入口并提交。使用 `node build.mjs --check` 验证生成结果、译文键名与文章结构。
 
 ## 怎样写一篇经验
 
@@ -99,7 +105,7 @@ npm run deploy
 
 ## 参与维护
 
-欢迎提交修正和补充。添加站内指南时，同步更新 `guides.js` 和 `shared.js` 里的文章编号。整理已有文章时附上原文链接。提交前运行测试，并在手机和桌面检查搜索、接力链接、投稿和撤回。
+欢迎提交修正和补充。添加站内指南时，同步更新 `guides.js`、`shared.js` 的文章编号和七份译文。整理已有文章时标明原文标题。提交前运行测试，并在手机和桌面检查语言切换、搜索、接力链接、投稿和撤回。
 
 ## 许可
 
