@@ -1,0 +1,15 @@
+{
+  "name": "tongji-relay-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8796 --var SITE_ORIGIN:http://127.0.0.1:8026",
+    "db:local": "wrangler d1 migrations apply tongji-relay --local",
+    "db:remote": "wrangler d1 migrations apply tongji-relay --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.168.0"
+  }
+}

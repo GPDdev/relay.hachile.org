@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m14 5 5 5m-16 11 5.5-1L21 7.5a2 2 0 0 0 0-3L19.5 3a2 2 0 0 0-3 0L4 15.5Z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.6L5 21V4.5A1.5 1.5 0 0 1 6.5 3Z"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 5h18"/></symbol>
+  <symbol id="all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="study" viewBox="0 0 24 24"><path d="M2 4.5c3.7-1.5 6.7-1 10 1.2 3.3-2.2 6.3-2.7 10-1.2v15c-3.7-1.5-6.7-1-10 1.2-3.3-2.2-6.3-2.7-10-1.2Zm10 1.2v15"/></symbol>
+  <symbol id="research" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2l-6-9V3M7.5 14h9"/></symbol>
+  <symbol id="competition" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2c0 3 2 5 5 5m11-7h4v2c0 3-2 5-5 5m-5 3v5m-5 1h10"/></symbol>
+  <symbol id="major" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+  <symbol id="exchange" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="community" viewBox="0 0 24 24"><path d="M4 21h16M2 10l10-7 10 7M5 8v13M19 8v13M9 21v-7h6v7M12 8v1"/></symbol>
+  <symbol id="career" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 2v5q6 6 12 0v-5m4-2v7"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="17" r="2.4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-3 2-2a5 5 0 0 1 7 7l-2 2m-5 5-2 2a5 5 0 0 1-7-7l2-2"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</svg>

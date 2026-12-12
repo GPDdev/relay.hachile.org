@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tongji-relay-api",
+  "main": "index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "relay-api.hachile.org", "custom_domain": true }],
+  "vars": { "SITE_ORIGIN": "https://relay.hachile.org" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "tongji-relay",
+    "database_id": "9a4e0c75-3e20-4212-b713-ef3b278e1411",
+    "migrations_dir": "migrations"
+  }],
+  "ratelimits": [
+    { "name": "SUBMISSIONS", "namespace_id": "204615", "simple": { "limit": 4, "period": 60 } }
+  ]
+}
