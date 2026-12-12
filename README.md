@@ -1,6 +1,6 @@
 # 同济经验接力
 
-<div align="center"><img alt="Tests: Node" src="https://img.shields.io/badge/tests-node%20test-blue"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"> <img alt="Version: 1.20" src="https://img.shields.io/badge/version-1.20-lightgrey"> <img alt="Language: JavaScript" src="https://img.shields.io/badge/language-JavaScript-orange"></div>
+<div align="center"><img alt="Tests: Node" src="https://img.shields.io/badge/tests-node%20test-blue"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"> <img alt="Version: 1.21" src="https://img.shields.io/badge/version-1.21-lightgrey"> <img alt="Language: JavaScript" src="https://img.shields.io/badge/language-JavaScript-orange"></div>
 
 `relay.hachile.org` 面向想把亲身经历留给下一届同学的同济学生。文章按主题和适合阅读的阶段整理，涵盖选课、科研入门、竞赛、转专业、交流交换、校园生活和毕业去向。
 
