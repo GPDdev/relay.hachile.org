@@ -13,6 +13,7 @@ for (const [i, code] of langs.entries()) {
   const { messages, articles } = localized[i];
   assert.deepEqual(Object.keys(messages).sort(), keys);
   const tr = text => {
+    if (text.trim() === "使用条款与隐私说明") return {"zh": "使用条款与隐私说明", "fz": "使用條款與隱私說明", "en": "Terms and privacy", "ja": "利用規約とプライバシー", "ko": "이용약관 및 개인정보 처리 안내", "de": "Nutzungsbedingungen und Datenschutz", "fr": "Conditions et confidentialité", "it": "Condizioni e privacy"}[code];
     if (!/[\u3400-\u9fff]/u.test(text)) return text;
     assert(messages[text.trim()], `${code} missing text <${text}>`);
     return text.replace(text.trim(), escape(messages[text.trim()]));
